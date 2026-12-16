@@ -23,15 +23,27 @@ Then visit <http://localhost:8000>.
 
 Search `index.html` for the following placeholders and update them with verified details:
 
-- `hello@example.com` — replace with Sejal's preferred contact email.
-- `https://www.linkedin.com/`, `https://www.instagram.com/`, and `https://www.behance.net/` — replace with direct profile URLs.
+- `sejalnaik.designer@gmail.com` — replace with Sejal's preferred contact email.
+- `https://www.linkedin.com/in/sejaln/`, `https://www.instagram.com/`, and `https://www.behance.net/` — replace with direct profile URLs.
 - The Instagram gallery cards and the **Saaj by Sejal** / **Sej Space** links currently point to Instagram's homepage because exact profile URLs were not provided.
 - Add real project case-study URLs to the four project cards if available. Until then, they link to the contact section and are framed as project overviews, not full case studies.
 
 Project summaries are intentionally high-level. Add validated responsibilities, methods, outcomes and metrics before presenting them as detailed case studies.
+
+## Case-study pages
+
+The four project cards open dedicated pages in `case-studies/`:
+
+- `cex-redesign.html` — product detail page redesign, including grade/price comparison, variant selection, imagery, reviews and purchase confidence.
+- `meetminutes.html` — meeting capture, summaries, decisions and action follow-through.
+- `dex-metaverse-store.html` — spatial retail discovery, orientation and product moments.
+- `revsage.html` — revenue overview, trend reading and metric hierarchy.
+
+Each page includes a project snapshot, challenge, experience principles, clickable chapter navigation, design walkthrough and reflection. Content for projects other than the supplied CeX context is intentionally framed as a concept direction, not as verified project history. Replace or expand it with original research, responsibilities, final screens and outcomes before publishing. Illustrative dashboard figures are explicitly not presented as real results.
 
 ## Files
 
 - `index.html` — page structure and editable portfolio content
 - `styles.css` — responsive visual system and illustration treatments
 - `script.js` — mobile navigation and dynamic footer year
+- `assets/sejal-naik-profile.webp` — supplied profile portrait used in the homepage hero

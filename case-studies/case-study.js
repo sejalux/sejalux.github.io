@@ -1,0 +1,4 @@
+document.querySelectorAll('.demo-button').forEach(button=>{button.addEventListener('click',()=>{const note=button.parentElement.querySelector('.toggle-copy');const open=note.hidden;note.hidden=!open;button.querySelector('span').textContent=open?'−':'＋';button.setAttribute('aria-expanded',String(open));});});
+const menu=document.querySelector('.menu-toggle');const nav=document.querySelector('.main-nav');menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰';});
+nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');if(menu)menu.textContent='☰';}));
+const year=document.querySelector('#year');if(year)year.textContent=new Date().getFullYear();
