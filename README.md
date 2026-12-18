@@ -19,16 +19,9 @@ Then visit <http://localhost:8000>.
 3. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
 4. GitHub Pages will publish the site at the repository's Pages URL.
 
-## Personalise before publishing
+## Profile links
 
-Search `index.html` for the following placeholders and update them with verified details:
-
-- `sejalnaik.designer@gmail.com` — replace with Sejal's preferred contact email.
-- `https://www.linkedin.com/in/sejaln/`, `https://www.instagram.com/`, and `https://www.behance.net/` — replace with direct profile URLs.
-- The Instagram gallery cards and the **Saaj by Sejal** / **Sej Space** links currently point to Instagram's homepage because exact profile URLs were not provided.
-- Add real project case-study URLs to the four project cards if available. Until then, they link to the contact section and are framed as project overviews, not full case studies.
-
-Project summaries are intentionally high-level. Add validated responsibilities, methods, outcomes and metrics before presenting them as detailed case studies.
+The homepage includes the supplied LinkedIn, Instagram, ADPList, email and three side-quest profile links. Playground artwork links to the main design Instagram profile.
 
 ## Case-study pages
 

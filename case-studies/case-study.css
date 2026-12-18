@@ -77,3 +77,22 @@
  .cex-closing{padding:55px 0 65px}
  .cex-closing .case-wrap{width:calc(100% - 40px)}
 }
+
+/* Shared case-study reading hierarchy */
+.case-meta,.case-byline,.micro,.principle .micro,.snapshot-grid span,.flow-step span,.evidence-note b,.lesson-list li:before{font-size:var(--type-label);line-height:1.55;letter-spacing:.055em;color:var(--muted)}
+.case-intro,.overview-content>p,.split-heading>div:last-child p,.chapter-copy>p,.reflection-grid>div>p,.principle p,.audit-copy li,.foundation-grid p,.platform-heading>p,.outcome-statement p,.lesson-list li,.closing-inner>p,.evidence-note p{font-size:var(--type-body);line-height:1.75;color:var(--reading)}
+.case-intro{max-width:520px}.platform-heading>p{max-width:380px}
+.snapshot-grid b{font-size:1rem;line-height:1.5;font-weight:600}.snapshot-grid>div{min-width:0;overflow-wrap:anywhere}
+.case-page h2{line-height:1.12}.case-title-grid h1{line-height:1.06}
+.case-title-grid h1 em,.case-page h2 em{color:#87513c}
+.principle h3,.foundation-grid h3{font-size:1.625rem;line-height:1.2}.flow-step b{font-size:1.125rem;line-height:1.35;overflow-wrap:anywhere}
+.muted{font-size:var(--type-small)!important;color:var(--muted)!important;line-height:1.65}
+.cex-photo-card figcaption,.audit-image figcaption,.platform-image figcaption,.before-after-image figcaption,.meet-evidence figcaption,.tone-dex .dex-evidence figcaption{font-size:var(--type-small);line-height:1.6;letter-spacing:.025em;color:var(--muted);flex-wrap:wrap}
+.cex-photo-card figcaption span,.audit-image figcaption span,.platform-image figcaption span,.before-after-image figcaption span,.flow-step span,.principle .micro,.lesson-list li:before{color:var(--accent-text)}
+.next-inner .eyebrow{color:#d1d3c9}.design-system-note .eyebrow{color:#e4d29e}
+@media(max-width:600px){.case-meta{flex-wrap:wrap;gap:8px}.case-title-grid h1{font-size:clamp(2.5rem,10vw,3.2rem);overflow-wrap:anywhere}.case-page h2{font-size:clamp(2rem,8vw,2.75rem)}.next-inner h2{font-size:2rem}}
+
+/* Shared case study reading progress */
+.case-reading-progress{position:fixed;top:0;left:0;width:100%;height:4px;background:#e5dfd2;z-index:1000;pointer-events:none}
+.case-reading-progress span{display:block;height:100%;width:100%;background:var(--accent-text,#795b27);transform:scaleX(0);transform-origin:left center;transition:transform 120ms ease-out}
+@media(prefers-reduced-motion:reduce){.case-reading-progress span{transition:none}}
