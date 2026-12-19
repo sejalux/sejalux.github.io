@@ -298,17 +298,33 @@ body:not(.case-page) .work-section,body:not(.case-page) .playground-section,body
 .site-footer{min-height:64px;padding-block:12px}
 @media(max-width:640px){.contact-section{padding-block:32px 20px}.social-row{margin-top:20px;gap:4px 16px}.site-footer{min-height:0;padding-block:12px}}
 
-/* Tools stack — compact editorial directory */
-.tools-section{padding-block:clamp(30px,4vw,52px);border-top:1px solid var(--line)}
+/* Tools stack — individual category cards, inspired by the reference. */
+.tools-section{padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
 .tools-section .section-heading{margin-bottom:18px}
 .tools-section .section-heading h2{font-size:clamp(32px,3.6vw,48px)}
-.tools-grid{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;padding:4px clamp(14px,2.5vw,28px)}
-.tool-group{display:grid;grid-template-columns:minmax(155px,22%) minmax(0,1fr);align-items:center;gap:12px 20px;padding:12px 0;min-width:0}
-.tool-group+.tool-group{border-top:1px solid var(--line)}
-.tool-group h3{font-family:inherit;font-size:13px;line-height:1.4;font-weight:600;margin:0}
-.tool-group ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
-.tool-group li{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;font-size:12px;line-height:1.4;min-width:0;max-width:100%}
-.tool-mark{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:2px;height:22px;min-width:22px}
-.tools-section .tool-mark img{width:20px;height:20px;object-fit:contain;border-radius:0}
-.tool-monogram{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:5px;font-size:11px;font-weight:700}
-@media(max-width:700px){.tool-group{grid-template-columns:1fr;gap:8px;padding:12px 0}.tools-grid{padding-inline:12px}.tool-group li{padding:5px 8px}.tools-section .section-heading{margin-bottom:14px}}
+.tools-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
+.tool-group{min-width:0;padding:16px 14px;background:color-mix(in srgb,var(--ink) 4%,var(--paper));border:1px solid var(--line);border-radius:10px}
+.tool-group h3{font-family:inherit;font-size:13px;line-height:1.4;font-weight:600;color:var(--muted);margin:0 0 12px;min-height:2.8em}
+.tool-group ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tool-group li{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.tool-mark{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:2px;height:20px;min-width:20px}
+.tools-section .tool-mark img{width:18px;height:18px;object-fit:contain;border-radius:0}
+.tool-monogram{display:grid;place-items:center;width:20px;height:20px;border:1px solid var(--line);border-radius:5px;font-size:10px;font-weight:700}
+@media(max-width:1050px){.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tool-group h3{min-height:0}}
+@media(max-width:700px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tool-group{padding:12px}.tools-section .section-heading{margin-bottom:14px}}
+@media(max-width:360px){.tools-grid{grid-template-columns:1fr}}
+
+/* Testimonials — compact, equal-height editorial cards. */
+.testimonials-section{padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.testimonials-section .section-heading{margin-bottom:18px}
+.testimonials-section .section-heading h2{font-size:clamp(32px,3.6vw,48px)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.testimonial-card{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-width:0;padding:clamp(18px,2vw,26px);background:color-mix(in srgb,var(--ink) 4%,var(--paper));border:1px solid var(--line);border-radius:10px}
+.testimonial-card blockquote,.testimonial-pending{margin:0;font:inherit;font-size:clamp(15px,1.25vw,18px);line-height:1.65;overflow-wrap:anywhere}
+.testimonial-pending{color:var(--muted)}
+.testimonial-author{display:flex;align-items:center;gap:12px;min-width:0}
+.testimonial-avatar{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:13px;font-weight:600}
+.testimonial-author>div{min-width:0}.testimonial-author h3{font:inherit;font-weight:600;margin:0;line-height:1.4}.testimonial-author p{font-size:13px;color:var(--muted);margin:3px 0;line-height:1.5}.testimonial-author .text-link{font-size:12px}
+@media(max-width:760px){.testimonials-grid{grid-template-columns:1fr}.testimonial-card{gap:20px}}
+
+.testimonial-note{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.testimonial-note .text-link{font-size:12px}
