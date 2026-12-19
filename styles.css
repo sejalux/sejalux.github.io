@@ -87,3 +87,104 @@ a:focus-visible,button:focus-visible{outline:2px solid #80632c;outline-offset:4p
 
 /* About portrait */
 .about-section{grid-template-columns:minmax(180px,250px) minmax(0,1fr) 180px;gap:32px}.about-portrait{margin:9px 0 0;overflow:hidden;border:1px solid #d7cfc0;box-shadow:8px 8px 0 #d9d2c4}.about-portrait img{display:block;width:100%;height:auto}.portrait-frame img{object-position:center 35%}@media(max-width:1000px){.about-section{grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:25px}.about-aside{grid-column:2}}@media(max-width:650px){.about-section{grid-template-columns:1fr;gap:24px}.about-portrait{width:min(100%,300px)}.about-aside{grid-column:1}}
+
+/* Mobile review: fluid sizing, readable text and touch-friendly navigation. */
+@media (max-width: 850px) {
+  .section-wrap {width:min(700px,calc(100% - 40px))}
+  .hero-grid {min-height:0;grid-template-columns:minmax(0,1fr)}
+  .hero-copy,.hero-portrait-wrap,.project-info>div,.about-copy,.about-aside {min-width:0}
+  .hero h1 {white-space:normal;overflow-wrap:normal;font-size:clamp(2.75rem,10vw,5rem)}
+  .site-header {padding-inline:20px;gap:12px}
+  .main-nav {margin-left:0}
+  .main-nav a,.header-contact,.menu-toggle {min-height:44px;display:flex;align-items:center}
+  .menu-toggle {display:none}
+  .about-link-row a,.social-row a,.insta-links a,.text-link,.mentor-link {display:inline-flex;align-items:center;min-height:44px}
+  .contact-detail a {overflow-wrap:anywhere}
+  .project-visual.custom-cover {height:auto;aspect-ratio:3/2}
+  .project-info {align-items:flex-start}
+  .round-arrow {width:44px;height:44px;margin-left:10px}
+}
+@media (max-width: 700px) {
+  .site-header {height:68px;padding-inline:16px}
+  .main-nav {display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:12px 20px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;gap:4px;box-shadow:0 12px 24px #191b1812}
+  .main-nav.open {display:flex}
+  .main-nav a {padding:8px 0;font-size:1rem}
+  .menu-toggle {display:grid;place-items:center;width:44px;height:44px;flex:none;color:var(--ink);cursor:pointer}
+  .header-contact {margin:0 0 0 auto;white-space:nowrap;font-size:.9375rem}
+  .header-contact span {margin-left:6px}
+  .hero-grid {padding-top:28px;gap:20px}
+  .hero-portrait-wrap {height:auto;min-height:0;margin:0 auto;padding:24px 14px 30px;display:block}
+  .portrait-frame {width:min(88%,390px);height:auto;aspect-ratio:4/5;margin:0 auto;box-shadow:8px 8px 0 #d9d2c4}
+  .portrait-annotation {top:0;left:0;font-size:.75rem;max-width:100%}
+  .portrait-sticker {bottom:8px;font-size:.75rem;max-width:100%}
+  .portrait-note {display:none}
+  .portrait-frame figcaption {font-size:.6875rem;left:10px;right:10px;bottom:10px;flex-wrap:wrap;gap:3px}
+  .hero-foot,.hero-meta,.proof-strip small,.site-footer {font-size:.8125rem}
+  .hero-intro,.about-copy>p {font-size:1rem;line-height:1.75}
+  .hero-actions {gap:8px 16px}
+  .hero-actions .button {min-height:48px;max-width:100%;gap:12px}
+  .work-section,.playground-section,.about-section {padding-block:56px}
+  .section-heading h2,.about-copy h2 {font-size:clamp(2rem,8vw,2.75rem);overflow-wrap:break-word}
+  .section-heading>p {margin:16px 0 0}
+  .project-list {grid-template-columns:minmax(0,1fr);gap:36px}
+  .project-info h3 {font-size:1.625rem}
+  .gallery-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-art {height:auto;aspect-ratio:1/1}
+  .gallery-label {font-size:.8125rem;overflow-wrap:anywhere}
+  .about-section {grid-template-columns:minmax(0,1fr);gap:24px}
+  .about-aside {grid-column:1;display:block}
+  .about-portrait {width:min(100%,320px);margin:0}
+  .brand-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brand-tile {overflow-wrap:anywhere}
+  .recognition-item {grid-template-columns:minmax(0,1fr)}
+  .recognition-photo img {height:auto;max-height:220px}
+  .contact-section {padding:56px 0 32px}
+  .social-row {margin-top:40px;gap:4px 20px}
+  .site-footer {line-height:1.5}
+}
+@media (max-width:360px) {
+  .section-wrap {width:calc(100% - 32px)}
+  .hero h1 {font-size:2.75rem}
+  .hero-actions .button {width:100%;justify-content:space-between}
+  .recognition-images {grid-template-columns:minmax(0,1fr)}
+  .portrait-annotation span {margin-left:5px}
+  .portrait-sticker {padding:7px;font-size:.6875rem}
+}
+@media (prefers-reduced-motion:reduce) {html{scroll-behavior:auto}.button,.round-arrow{transition:none}}
+
+/* Hero portrait: single label anchored inside the photograph at every viewport. */
+.hero-portrait-wrap .portrait-frame:after{content:none}
+.hero-portrait-wrap .portrait-frame .portrait-top{top:12px;left:12px;right:auto;bottom:auto;max-width:calc(100% - 24px);width:max-content;white-space:normal;transform:none;font-size:clamp(11px,1.1vw,12px);line-height:1.4;padding:8px 10px;z-index:2}
+.hero-portrait-wrap .portrait-frame .portrait-top span{margin-left:6px}
+
+/* Continuous company strip, scoped to the homepage brand section. */
+.brand-strip{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:5px 4px 9px;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;overscroll-behavior-x:contain}
+.brand-strip .brand-grid{display:flex;width:max-content;gap:12px;padding-right:12px}
+.brand-strip .brand-tile{flex:0 0 clamp(160px,18vw,210px);width:clamp(160px,18vw,210px);min-height:126px;padding:16px 12px;overflow-wrap:normal}
+.brand-strip .brand-tile img{height:54px;width:100%;object-fit:contain}
+.brand-strip:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+@media(max-width:600px){.brand-strip .brand-tile{flex-basis:164px;width:164px;min-height:116px}.brand-strip .brand-tile img{height:46px}}
+
+/* Softer company carousel: warm surfaces, rounded cards and gentle edge fades. */
+.brand-strip{border-radius:24px;background:#eeeae2;padding:14px 16px 18px;scrollbar-color:#b6a78d transparent;mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.brand-strip:focus-within{mask-image:none}
+.brand-strip .brand-grid{gap:14px;padding-right:14px}
+.brand-strip .brand-tile{border-radius:18px;border:1px solid #e1dacf;background:#fff;box-shadow:0 3px 9px #352b1710;gap:12px;padding:18px 16px;transition:background .2s,border-color .2s,box-shadow .2s}
+.brand-strip .brand-tile img{border-radius:7px;max-width:100%}
+.brand-strip .brand-tile span{font-weight:500;color:var(--ink)}
+.brand-strip .brand-tile:hover{border-color:#b6a78d;box-shadow:0 4px 12px #352b171c}
+.brand-strip::-webkit-scrollbar{height:5px}.brand-strip::-webkit-scrollbar-thumb{background:#b6a78d;border-radius:999px}.brand-strip::-webkit-scrollbar-track{background:transparent}
+@media(max-width:600px){.brand-strip{border-radius:18px;padding:12px 12px 15px;mask-image:linear-gradient(to right,transparent,#000 9px,#000 calc(100% - 9px),transparent)}.brand-strip .brand-tile{border-radius:15px;padding:14px 12px}.brand-strip .brand-grid{gap:10px;padding-right:10px}}
+@media(prefers-reduced-motion:reduce){.brand-strip .brand-tile{transition:none}}
+
+/* Fixed card footprint; centered logos and aligned label rows. */
+.brand-strip .brand-tile{display:grid;grid-template-rows:minmax(0,1fr) 40px;justify-items:center;align-items:center;gap:0;height:144px;min-height:144px;padding:10px 16px 8px}
+.brand-strip .brand-tile img{height:61px;max-height:100%;width:100%;object-fit:contain}
+.brand-strip .brand-tile span{align-self:start;line-height:20px;width:100%;text-align:center}
+@media(max-width:600px){.brand-strip .brand-tile{height:128px;min-height:128px;padding:8px 12px 6px}.brand-strip .brand-tile img{height:52px}}
+
+/* Personal identity and credential highlight */
+.wordmark .personal-mark{display:block;width:60px;height:44px;max-width:100%;transition:opacity .2s}.wordmark:hover .personal-mark{opacity:.8}.wordmark:focus-visible{outline:2px solid var(--accent-text);outline-offset:4px;border-radius:12px}.site-footer .personal-mark{width:49px;height:36px}.proof-strip strong.proof-cert{font-size:clamp(22px,2.5vw,32px);white-space:nowrap;line-height:1.125}.proof-cert span{font-size:.55em;vertical-align:super}@media(max-width:600px){.wordmark .personal-mark{width:52px;height:38px}.proof-strip strong.proof-cert{font-size:clamp(19px,5vw,25px)}}
+
+/* Resume and professional profile */
+.hero-actions{flex-wrap:wrap;gap:12px}.resume-button{border:1px solid var(--ink);color:var(--ink);background:transparent;border-radius:4px;justify-content:space-between}.resume-button:hover{background:var(--paper2)}.resume-button:focus-visible,.resume-tools summary:focus-visible{outline:3px solid var(--accent-text);outline-offset:4px}.about-resume{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0}.about-resume>span{font-size:14px;color:var(--muted)}.resume-details{padding:70px 0 85px;border-top:1px solid var(--line)}.resume-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.resume-card{border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(255,255,255,.35);min-width:0}.resume-card h3,.resume-education h3{font:500 clamp(24px,2.5vw,30px)/1.2 var(--serif);margin:9px 0}.resume-card p,.resume-education p,.resume-tools dd{font-size:var(--type-body);line-height:1.65;color:var(--reading);margin:10px 0 0}.resume-card .resume-meta{font-size:14px;color:var(--accent-text);margin:0}.resume-heading{font:500 30px var(--serif);margin:36px 0 18px}.resume-skills{grid-template-columns:repeat(3,minmax(0,1fr))}.resume-card h4{font-size:18px;margin:0}.resume-tools{border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:16px}.resume-tools summary{cursor:pointer;font-weight:600;font-size:17px}.resume-tools dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0 0}.resume-tools dt{font-weight:600}.resume-tools dd{margin:4px 0 0}.resume-education{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}.resume-education a{color:var(--accent-text)}@media(max-width:700px){.resume-details{padding:48px 0}.resume-grid,.resume-skills,.resume-tools dl,.resume-education{grid-template-columns:1fr}.resume-card{padding:20px}.about-resume .button{min-height:48px}.resume-tools{padding:18px}}

@@ -8,3 +8,22 @@
 .rev-dialog-bar{flex-wrap:wrap}.rev-dialog-bar span{min-width:120px}
 
 .tone-dex #rev-note:empty{display:none}.tone-dex .rev-image-button img{height:clamp(210px,52vw,640px)}
+
+/* Touch-friendly screen explorer on narrow viewports. */
+@media(max-width:700px){
+ .rev-explorer{min-width:0;padding:12px;border-radius:12px}
+ .rev-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .rev-tabs button,.rev-controls button,.rev-all,#rev-dialog button{min-height:44px;padding:9px 10px;overflow-wrap:anywhere}
+ .rev-tabs button{font-size:.875rem}
+ .rev-figure figcaption{display:block;padding:12px}
+ .rev-figure h3{font-size:1.375rem}
+ .rev-controls{margin-top:12px;gap:8px}
+ .rev-image-button img,.tone-dex .rev-image-button img{height:auto;min-height:0;aspect-ratio:4/3;object-fit:contain}
+ .rev-thumbs{max-width:100%;overscroll-behavior-inline:contain;scroll-snap-type:x proximity}
+ .rev-thumbs button{flex:0 0 112px;scroll-snap-align:start}
+ .rev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #rev-dialog{width:calc(100% - 16px);max-height:95dvh;padding:10px;overflow:auto}
+ .rev-dialog-bar{gap:6px}.rev-dialog-bar span{min-width:0;flex:1 1 100%;order:-1;overflow-wrap:anywhere}
+ .rev-dialog-image img{max-height:65dvh}
+ #rev-original{min-height:44px;display:grid;place-items:center}
+}

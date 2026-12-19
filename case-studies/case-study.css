@@ -96,3 +96,33 @@
 .case-reading-progress{position:fixed;top:0;left:0;width:100%;height:4px;background:#e5dfd2;z-index:1000;pointer-events:none}
 .case-reading-progress span{display:block;height:100%;width:100%;background:var(--accent-text,#795b27);transform:scaleX(0);transform-origin:left center;transition:transform 120ms ease-out}
 @media(prefers-reduced-motion:reduce){.case-reading-progress span{transition:none}}
+
+/* Mobile reading layout: avoid intrinsic grid overflow and oversized artwork. */
+@media(max-width:850px){
+ .case-wrap{width:calc(100% - 40px)}
+ .case-title-grid>*,.case-overview>*,.split-heading>*,.chapter>*,.chapter-copy>*,.reflection-grid>*,.audit-block>*{min-width:0}
+ .case-page main img{max-width:100%;height:auto}
+ .case-page figure{max-width:100%;min-width:0}
+ .case-page p,.case-page li,.case-page figcaption{overflow-wrap:break-word}
+ .case-meta a{min-height:44px;display:inline-flex;align-items:center}
+ .next-inner{gap:16px}.next-arrow{flex:none}
+}
+@media(max-width:700px){
+ .case-wrap{width:calc(100% - 36px)}
+ .case-title-grid,.case-overview,.split-heading,.chapter,.chapter-copy,.reflection-grid,.principle-grid,.foundation-grid,.snapshot-grid{grid-template-columns:minmax(0,1fr)}
+ .case-title-grid{padding-top:28px;gap:20px}
+ .case-title-grid h1{font-size:clamp(2.25rem,9vw,3.2rem);overflow-wrap:break-word}
+ .case-page h2{font-size:clamp(2rem,7.5vw,2.75rem)}
+ .case-hero-art,.visual-stage{min-height:0}
+ .case-hero-art{padding-block:20px}
+ .case-overview,.case-principles,.case-reflection,.cex-audit,.cex-platforms{padding-block:56px}
+ .case-challenge,.case-flow{padding-block:56px}
+ .flow-grid,.tone-dex .flow-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .flow-step{min-height:100px;padding:12px}
+ .chapter-head h3{font-size:1.75rem;line-height:1.2}
+ .chapter{padding-block:28px}
+ .next-inner h2{font-size:1.75rem;overflow-wrap:break-word}
+ .next-arrow{width:48px;height:48px}
+ .case-page .site-footer{padding:20px 16px}
+}
+@media(max-width:360px){.case-wrap{width:calc(100% - 32px)}.flow-grid,.tone-dex .flow-grid{grid-template-columns:minmax(0,1fr)}}
