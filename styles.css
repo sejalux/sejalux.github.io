@@ -188,3 +188,127 @@ a:focus-visible,button:focus-visible{outline:2px solid #80632c;outline-offset:4p
 
 /* Resume and professional profile */
 .hero-actions{flex-wrap:wrap;gap:12px}.resume-button{border:1px solid var(--ink);color:var(--ink);background:transparent;border-radius:4px;justify-content:space-between}.resume-button:hover{background:var(--paper2)}.resume-button:focus-visible,.resume-tools summary:focus-visible{outline:3px solid var(--accent-text);outline-offset:4px}.about-resume{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0}.about-resume>span{font-size:14px;color:var(--muted)}.resume-details{padding:70px 0 85px;border-top:1px solid var(--line)}.resume-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.resume-card{border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(255,255,255,.35);min-width:0}.resume-card h3,.resume-education h3{font:500 clamp(24px,2.5vw,30px)/1.2 var(--serif);margin:9px 0}.resume-card p,.resume-education p,.resume-tools dd{font-size:var(--type-body);line-height:1.65;color:var(--reading);margin:10px 0 0}.resume-card .resume-meta{font-size:14px;color:var(--accent-text);margin:0}.resume-heading{font:500 30px var(--serif);margin:36px 0 18px}.resume-skills{grid-template-columns:repeat(3,minmax(0,1fr))}.resume-card h4{font-size:18px;margin:0}.resume-tools{border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:16px}.resume-tools summary{cursor:pointer;font-weight:600;font-size:17px}.resume-tools dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0 0}.resume-tools dt{font-weight:600}.resume-tools dd{margin:4px 0 0}.resume-education{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}.resume-education a{color:var(--accent-text)}@media(max-width:700px){.resume-details{padding:48px 0}.resume-grid,.resume-skills,.resume-tools dl,.resume-education{grid-template-columns:1fr}.resume-card{padding:20px}.about-resume .button{min-height:48px}.resume-tools{padding:18px}}
+
+/* Education in the About Me mentor column */
+.about-aside{display:block}.aside-education{margin-top:32px}.aside-education .aside-line{display:block;margin-bottom:18px}.aside-education p{margin:12px 0 20px}.about-aside .aside-star{display:block;margin-top:18px}
+
+/* Connect and resume in the mentor column */
+.about-aside .about-profile-links{margin-top:24px;padding-top:20px;border-color:var(--line)}
+.about-aside .about-link-row{display:grid;gap:10px;justify-items:start}
+.about-aside .about-link-row a{gap:5px;max-width:100%}
+.about-aside .about-resume{margin:22px 0 0;display:grid;gap:8px;justify-items:start}
+.about-aside .resume-button{width:100%;max-width:240px;min-height:48px;padding:12px;gap:8px;font-size:14px;white-space:normal}
+@media(max-width:1000px){.about-aside .about-link-row{display:flex;flex-wrap:wrap;gap:8px 18px}}
+@media(max-width:650px){.about-aside .about-link-row{display:grid;gap:4px}}
+
+/* Recognition: edge-to-edge photographs; preserve readable certificates. */
+.recognition-photo{padding:0;overflow:hidden;align-items:stretch;border-radius:12px}
+.recognition-photo img{width:100%;height:clamp(180px,24vw,300px);max-height:none;object-fit:cover;object-position:center}
+.recognition-photo img[src$="adplist-50.webp"],.recognition-photo img[src$="adplist-top.webp"],.recognition-photo img[src$="umo.webp"],.recognition-photo img[src$="hfi.webp"],.recognition-photo img[src$="geoff.webp"]{height:auto;max-height:none;object-fit:contain;align-self:center}
+.recognition-photo img[src$="hfi.webp"]{max-height:300px}
+@media(max-width:600px){.recognition-photo img{height:clamp(220px,65vw,340px)}.recognition-photo img[src$="hfi.webp"]{max-height:260px}}
+
+/* Sticky navigation and compact homepage first fold */
+.site-header{position:sticky;top:0;background:rgba(247,246,242,.97);backdrop-filter:blur(14px)}
+body:not(.case-page) .site-header{height:68px}
+body:not(.case-page) main section[id]{scroll-margin-top:84px}
+.hero{padding-top:16px}
+.hero-grid{min-height:460px}
+.hero-copy{padding-block:18px}
+.hero-portrait-wrap{height:420px}
+.portrait-frame{height:380px;margin-top:0}
+.hero-foot{padding-block:10px 12px}
+.proof-strip{padding-block:14px 16px}
+@media (min-width:851px) and (max-height:800px){
+ .hero-grid{min-height:400px}
+ .hero-portrait-wrap{height:370px}
+ .portrait-frame{height:340px}
+ .hero-intro{margin-block:12px 18px}
+ .hero-subhead{margin-top:12px}
+}
+@media (max-width:850px){
+ .hero-grid{min-height:0;padding-top:22px;padding-bottom:12px;gap:12px}
+ .hero-copy{padding-block:0}
+ .hero-portrait-wrap{height:420px}
+ .portrait-frame{height:380px}
+}
+@media (max-width:700px){
+ body:not(.case-page) .site-header{height:64px}
+ .hero{padding-top:12px}
+ .hero-grid{padding-top:14px;gap:12px}
+ .hero-intro{margin-block:12px 16px}
+ .hero-subhead{margin-top:12px}
+ .hero-portrait-wrap{height:auto;padding:8px 14px 18px}
+ .portrait-frame{height:auto;width:min(78%,320px);aspect-ratio:4/5}
+}
+
+/* Preserve the entire hero photograph at every viewport. */
+.hero-portrait-wrap{height:auto;padding-block:16px 24px}
+.hero-portrait-wrap .portrait-frame{height:auto;aspect-ratio:auto;width:min(88%,460px);margin:0}
+.hero-portrait-wrap .portrait-frame img{width:100%;height:auto;object-fit:contain;object-position:center}
+.hero-grid{min-height:0;padding-block:18px 24px}
+.proof-strip{padding-block:19px 21px}
+@media(min-width:851px){.hero-grid{min-height:calc(100svh - 175px)}.hero-portrait-wrap .portrait-frame{width:min(88%,460px,calc((100svh - 180px)*0.9767))}}
+@media(max-width:850px){.hero-portrait-wrap .portrait-frame{width:min(88%,460px)}}
+@media(max-width:700px){.hero-grid{padding-block:14px 12px}.hero-portrait-wrap{padding-block:8px 18px}.hero-portrait-wrap .portrait-frame{width:min(100%,390px)}}
+
+/* Full-width third mentorship certificate, preserving all text. */
+.recognition-images .mentorship-certificate{grid-column:1/-1}.recognition-images .mentorship-certificate img{width:100%;height:auto;max-height:none;object-fit:contain;aspect-ratio:auto}
+
+/* Consistent, content-sized buttons across the portfolio. */
+.button, .hero-actions .button, .about-aside .resume-button {
+  border-radius: 999px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  flex: 0 1 auto;
+  align-self: flex-start;
+  justify-self: start;
+  justify-content: center;
+  gap: 12px;
+  white-space: normal;
+  min-height: 44px;
+}
+.menu-toggle { border-radius: 50%; }
+
+/* Portfolio-wide visual rhythm and image treatment. */
+:root{--image-radius:14px;--section-space:clamp(44px,6vw,80px);--heading-gap:clamp(22px,3vw,38px)}
+main img, dialog img{border-radius:var(--image-radius)}
+.project-visual,.gallery-art,.portrait-frame,.recognition-photo{border-radius:var(--image-radius)}
+main h1,main h2,main h3{overflow-wrap:break-word}
+main .eyebrow,main .project-index{font-size:12px;line-height:1.5;letter-spacing:.09em}
+.section-heading h2,.about-copy h2,.contact-inner h2{font-size:clamp(34px,4.5vw,60px);line-height:1.12}
+.project-info h3,.recognition-section h3{font-size:clamp(23px,2.4vw,30px);line-height:1.25}
+body:not(.case-page) .work-section,body:not(.case-page) .playground-section,body:not(.case-page) .about-section,body:not(.case-page) .recognition-section{padding-block:var(--section-space)}
+.brand-section{padding-top:clamp(24px,4vw,44px)}
+.section-heading{margin-bottom:var(--heading-gap);gap:20px}
+.project-list{row-gap:clamp(28px,4vw,44px)}
+.contact-section{padding-block:var(--section-space) 36px}
+.hero-grid{min-height:0;gap:clamp(16px,3vw,36px)}
+.hero-grid>*,.about-section>*,.section-heading>*{min-width:0}
+.hero h1{white-space:normal}
+.contact-detail{margin-top:0!important}
+@media(max-width:700px){.section-heading{gap:12px}.section-heading>p{margin:0}.hero-grid{gap:16px}.about-section{gap:24px}}
+
+/* Compact contact and footer spacing; allow natural height on small screens. */
+.contact-section{padding-block:clamp(28px,5vh,52px) 24px}
+.contact-inner h2{margin-block:16px}
+.contact-inner>p{margin-block:12px 16px}
+.social-row{margin-top:24px;padding-top:14px;gap:8px 20px}
+.site-footer{min-height:64px;padding-block:12px}
+@media(max-width:640px){.contact-section{padding-block:32px 20px}.social-row{margin-top:20px;gap:4px 16px}.site-footer{min-height:0;padding-block:12px}}
+
+/* Tools stack — compact editorial directory */
+.tools-section{padding-block:clamp(30px,4vw,52px);border-top:1px solid var(--line)}
+.tools-section .section-heading{margin-bottom:18px}
+.tools-section .section-heading h2{font-size:clamp(32px,3.6vw,48px)}
+.tools-grid{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;padding:4px clamp(14px,2.5vw,28px)}
+.tool-group{display:grid;grid-template-columns:minmax(155px,22%) minmax(0,1fr);align-items:center;gap:12px 20px;padding:12px 0;min-width:0}
+.tool-group+.tool-group{border-top:1px solid var(--line)}
+.tool-group h3{font-family:inherit;font-size:13px;line-height:1.4;font-weight:600;margin:0}
+.tool-group ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.tool-group li{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;font-size:12px;line-height:1.4;min-width:0;max-width:100%}
+.tool-mark{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:2px;height:22px;min-width:22px}
+.tools-section .tool-mark img{width:20px;height:20px;object-fit:contain;border-radius:0}
+.tool-monogram{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:5px;font-size:11px;font-weight:700}
+@media(max-width:700px){.tool-group{grid-template-columns:1fr;gap:8px;padding:12px 0}.tools-grid{padding-inline:12px}.tool-group li{padding:5px 8px}.tools-section .section-heading{margin-bottom:14px}}
