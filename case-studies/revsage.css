@@ -27,3 +27,19 @@
  .rev-dialog-image img{max-height:65dvh}
  #rev-original{min-height:44px;display:grid;place-items:center}
 }
+
+/* Content-sized gallery controls; image previews retain their layout. */
+.rev-tabs { display: flex; flex-wrap: wrap; }
+.rev-tabs button, .rev-controls button, .rev-all, #rev-dialog button {
+  border-radius: 999px;
+  width: fit-content;
+  max-width: 100%;
+  flex: 0 1 auto;
+  justify-self: start;
+  align-self: flex-start;
+}
+.rev-explorer .rev-image-button { border-radius: 12px; overflow: hidden; }
+.rev-explorer .rev-thumbs button, .rev-explorer .rev-grid button { border-radius: 12px; }
+
+.rev-image-button img,.rev-thumbs img,.rev-grid img,.rev-dialog-image img{border-radius:12px}
+.rev-figure h3{line-height:1.25}
