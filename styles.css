@@ -328,3 +328,5 @@ body:not(.case-page) .work-section,body:not(.case-page) .playground-section,body
 @media(max-width:760px){.testimonials-grid{grid-template-columns:1fr}.testimonial-card{gap:20px}}
 
 .testimonial-note{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.testimonial-note .text-link{font-size:12px}
+
+.testimonial-note .testimonial-original-note{display:block;width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:8px;margin-top:4px}
