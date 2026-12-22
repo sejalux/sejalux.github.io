@@ -193,8 +193,42 @@
 .story-details summary{display:none}
 .story-details nav{display:flex;flex-direction:column;gap:3px}
 .story-details nav a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink,#292b26);font:500 13px/1.35 var(--sans);text-decoration:none}
-.story-details nav a:hover,.story-details nav a[aria-current]{background:#f6c526;color:#292b26}
+.story-details nav a:hover{background:#f2eeea;color:#292b26}
+.story-details nav a[aria-current]{background:#e8e3dd;color:#292b26}
 .story-visit{display:inline-flex;align-items:center;border:1px solid currentColor;border-radius:24px;padding:8px 10px;margin-top:16px;font:600 12px/1.4 var(--sans);color:var(--ink,#292b26);text-decoration:none}
 .story-content>.case-wrap,.story-content>section>.case-wrap{max-width:100%}
 .case-page .story-content [id]{scroll-margin-top:24px}
 @media(max-width:900px){.story-layout{display:block;width:100%}.story-sidebar{top:4px;z-index:50;max-height:55vh;display:flex;align-items:flex-start;gap:12px;padding:8px 18px;pointer-events:none;height:0;overflow:visible}.story-sidebar.is-visible{pointer-events:auto}.story-sidebar .wordmark{margin:0}.story-sidebar .personal-mark{width:34px}.story-details{background:var(--paper,#f7f6f2);border-radius:10px;padding:8px 12px;max-height:50vh;overflow:auto}.story-details summary{display:list-item;margin:0;cursor:pointer}.story-heading{display:none}.story-details[open] summary{margin-bottom:10px}.case-page .story-content [id]{scroll-margin-top:64px}}
+
+/* Shared case-study dotted canvas, inspired by the supplied reference. */
+body.case-page main {
+  background-color: #fff7f1;
+  background-image: radial-gradient(circle, #d1c9c3 1px, transparent 1.25px);
+  background-size: 28px 28px;
+  background-position: 0 0;
+}
+.case-page .story-layout, .case-page .story-content,
+.case-page .case-challenge,
+.case-page .case-flow, .case-page .cex-closing {
+  background: transparent;
+}
+
+/* Viewport-aware evidence images: cap only oversized images, not the cover or thumbnails. */
+.case-page .story-content { --evidence-height: calc(100vh - 64px); }
+@supports (height: 100dvh) {
+  .case-page .story-content { --evidence-height: calc(100dvh - 64px); }
+}
+.case-page .story-content img.viewport-evidence {
+  max-width: min(100%, calc(var(--evidence-height) * var(--evidence-ratio, 1)));
+  height: auto;
+  object-fit: contain;
+  margin-inline: auto;
+}
+.case-page .story-content .cex-photo-card img.viewport-evidence { max-height: none; }
+.case-page .story-content .rev-image-button img {
+  max-height: var(--evidence-height);
+  object-fit: contain;
+}
+
+/* Translucent external-link buttons only. */
+.story-sidebar .story-visit{background:rgba(247,246,242,.78)}
